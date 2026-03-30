@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GiroCultural - Login</title>
+    <script>
+      if (window.location.protocol === "file:") {
+        window.location.replace("http://localhost:8080/");
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
+    />
+    <link rel="shortcut icon" href="images/ingressos.png" type="image/x-icon" />
+    <style>
+      .hidden-field {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="section">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-4">
+            <form id="loginForm" class="box">
+              <h1 class="title has-text-centered">Acesso ao Sistema</h1>
+              <div class="field">
+                <label class="label">E-mail</label>
+                <div class="control">
+                  <input
+                    id="email"
+                    class="input"
+                    type="email"
+                    placeholder="admin@admin.com"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">Senha</label>
+                <div class="control">
+                  <input
+                    id="password"
+                    class="input"
+                    type="password"
+                    placeholder="******"
+                    required
+                  />
+                </div>
+              </div>
+              <button type="submit" class="button is-primary is-fullwidth">
+                Entrar
+              </button>
+            </form>
+
+            <div class="has-text-centered mt-3">
+              <p>
+                Não tem uma conta?
+                <a href="#" onclick="abrirModalCadastro()">Cadastre-se aqui</a>
+              </p>
+            </div>
+
+            <div id="modal-cadastro" class="modal">
+              <div
+                class="modal-background"
+                onclick="fecharModalCadastro()"
+              ></div>
+              <div class="modal-content">
+                <div class="box">
+                  <h2 class="title is-4">Criar Minha Conta</h2>
+
+                  <form onsubmit="realizarCadastro(event)" autocomplete="off">
+                    <input class="hidden-field" type="text" name="fake-user" />
+                    <input
+                      class="hidden-field"
+                      type="password"
+                      name="fake-pass"
+                    />
+
+                    <div class="field">
+                      <label class="label">Nome Completo</label>
+                      <div class="control">
+                        <input
+                          class="input"
+                          type="text"
+                          id="cad-nome"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="label">E-mail</label>
+                      <div class="control">
+                        <input
+                          class="input"
+                          type="email"
+                          id="cad-email"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="label">Senha</label>
+                      <div class="control">
+                        <input
+                          class="input"
+                          type="password"
+                          id="cad-senha"
+                          required
+                        />
+                      </div>
+                      <p class="help is-danger">
+                        A senha deve ter 8+ caracteres, maiúscula, minúscula,
+                        número e símbolo.
+                      </p>
+                    </div>
+
+                    <div class="buttons is-right mt-5">
+                      <button
+                        type="button"
+                        class="button"
+                        onclick="fecharModalCadastro()"
+                      >
+                        Cancelar
+                      </button>
+                      <button type="submit" class="button is-primary">
+                        Finalizar Cadastro
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+              <button
+                class="modal-close is-large"
+                onclick="fecharModalCadastro()"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
